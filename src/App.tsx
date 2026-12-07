@@ -6,8 +6,15 @@ import { RoomDetailPage } from "./pages/RoomDetailPage";
 import { RoomSensorTab } from "./pages/room/RoomSensorTab";
 import { RoomLogsTab } from "./pages/room/RoomLogsTab";
 import { RoomScenariosTab } from "./pages/room/RoomScenariosTab";
+import { SmartHomeProvide, useSmartHome } from "./context/SmartHomeContext";
 
-export function App() {
+
+export type TempUnit = 'C' | 'F';
+
+function AppShell() {
+  const {
+    tempUnit, toggleTempUnit, alertBannerEnabled, toggleAlertBanner } = useSmartHome();
+
   return (
     <>
       <header>
@@ -24,6 +31,20 @@ export function App() {
             Помещения
           </NavLink>
         </nav>
+        <div>
+          <span>Еденицы: {tempUnit === 'C' ? 'C' : 'F'}</span>
+          <button onClick={toggleTempUnit}>
+            Переключить на {tempUnit === 'C' ? 'F' : 'C'}
+          </button>
+          <button onClick={toggleAlertBanner}>
+            {alertBannerEnabled ? 'Скрыть оповещение' : 'Показать оповещение'}
+          </button>
+        </div>
+        {alertBannerEnabled && (
+          <div>
+            Включен режим проверки
+          </div>
+        )}
       </header>
       <main>
         <Routes>
@@ -39,6 +60,20 @@ export function App() {
         </Routes>
       </main>
     </>
+  );
+}
+
+
+export function App() {
+
+
+
+
+
+  return (
+    <SmartHomeProvide>
+      <AppShell />
+    </SmartHomeProvide>
   );
 }
 export default App;

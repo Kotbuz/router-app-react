@@ -1,8 +1,11 @@
 import { useNavigate, useParams, Outlet, NavLink } from "react-router-dom";
 
+
 type RoomRouterPage = {
     roomId: string;
 }
+
+
 
 export function RoomDetailPage() {
     const { roomId } = useParams<RoomRouterPage>();
